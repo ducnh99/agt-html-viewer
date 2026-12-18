@@ -1,0 +1,27 @@
+{
+  "name": "html-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:external-db": "node scripts/dev.mjs --external-db",
+    "dev:client": "npm run dev --workspace client",
+    "dev:server": "npm run dev --workspace server",
+    "db": "node scripts/mongo.mjs",
+    "build": "npm run build --workspace server && npm run build --workspace client",
+    "test": "npm run test --workspace server",
+    "check": "npm run check --workspace client",
+    "start": "npm run start --workspace server",
+    "build:client": "npm run build --workspace client",
+    "build:server": "npm run build --workspace server",
+    "start:server": "npm run start --workspace server"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^12.0.0"
+  }
+}
